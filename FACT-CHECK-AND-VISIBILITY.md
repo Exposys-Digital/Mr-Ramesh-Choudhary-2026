@@ -7,7 +7,7 @@ Prepared 7 Nov 2026. Internal document: `.vercelignore` keeps it off the deploye
 
 | Source | What it adds | How much weight it carries |
 |---|---|---|
-| *Virasat Bhi Vikas Bhi: Rajasthan's Global Icons*, Rajasthan Foundation (Govt. of Rajasthan) / Maneesh Media, 28 Oct 2025, ISBN 978-81-990726-1-9, p. 129 | Born in **Nadol, Pali, Rajasthan**; "at 45" in 2025, so born about 1980; grandfather was a freedom fighter; MR Surya Social Foundation; the awards list (2017–2025) | Government-backed book with an ISBN, so it is citable. The profile text was most likely supplied by the subject, so Wikipedia editors may treat it as semi-independent. |
+| *Virasat Bhi Vikas Bhi: Rajasthan's Global Icons*, Rajasthan Foundation (Govt. of Rajasthan) / Maneesh Media, 28 Oct 2025, ISBN 978-81-990726-1-9, pp. 128–129 | Born in **Nadol, Pali, Rajasthan**; "at 45" in 2025, so born about 1980; grandfather was a freedom fighter; MR Surya Social Foundation; the awards list (2017–2025) | Government-backed book with an ISBN, so it is citable. The profile text was most likely supplied by the subject, so Wikipedia editors may treat it as semi-independent. |
 | *Forbes India*, 15 May 2026, p. 45 | Moved to Pune at 17; worked as a cleaner, shop assistant and technician; "Nation First"; the foundation's work | **Marked "BRAND CONNECT"**, which is paid promotional content. The site labels it honestly. **It does not count toward Wikipedia notability**, and calling it "featured in Forbes" without the label would be misleading. |
 | TradeFlock magazine PDF, Vol. 26 Issue 01, 15 Nov 2023 | Confirms the print issue and date of the "10 Best Leaders" feature | A nomination-style list, so it carries low weight. |
 | Event photos (Customer Loyalty Awards, Raaga Palace) and the Surya logo | Used for the hero portrait, the gallery and the OG image | The client provided them and confirms the right to use them. |
@@ -15,6 +15,27 @@ Prepared 7 Nov 2026. Internal document: `.vercelignore` keeps it off the deploye
 The awards come from the Rajasthan Foundation book's list, which the subject most likely supplied. Before pitching to Wikipedia, collect proof of each one: a newspaper report, a photo of the certificate, or the organiser's post. Lokmat's Marudhar Samman and the Pimpri-Chinchwad/Pune Achievers Awards were probably covered by Lokmat or Sakal at the time. Those news clippings would be the most valuable sources you could find.
 
 Still needed: exact date of birth, if he wants it public.
+
+
+## 0a. Update, 11 Dec 2026: re-verification
+
+**Fresh web search (English and Hindi):** no new independent coverage found. No Lokmat, Sakal, Times of India, Punekar News or trade-press report of any of his awards turned up. Notability for Wikipedia is unchanged: not yet met.
+
+**New registry facts (via Tofler / Qorpiq / Paperli aggregators; confirm on mca.gov.in):**
+- Ramesh Gheesaram Choudhary, **DIN 06696028**.
+- **MR Surya Social Foundation**, CIN U85300PN2020NPL196723, incorporated **10 Dec 2020**, Chinchwad, Pune. Directors: Ramesh and Meena Ramesh Choudhary. Now on the site and in the JSON-LD.
+- **Surya Eco Electronics Appliances Pvt Ltd**, CIN U32204PN2014PTC150779, incorporated 26 Feb 2014 (manufacturing). He is a director. This explains the "Surya Eco Electronics" Crunchbase snippet listed under section 2. Not added to the site; ask the client what it does first.
+- **MR Surya India Pvt Ltd**, CIN U47590PN2024PTC234381, incorporated 20 Sep 2024 (retail). He is listed as a *former* director. Not added.
+- Other directors on the group companies include Govind and Ranjeet Peetharam Choudhary and Harshita Ramesh Choudhary. Family relationships are unsourced, so none are on the site.
+
+**Corrections made on the site:**
+- The book profile is on **pp. 128–129** (one spread; the contents page lists p. 128). It was cited as p. 129.
+- Forbes India piece is now labelled "sponsored" wherever it appears. The issue itself says Brand Connect pages "are equivalent to paid-for advertisements".
+- JSON-LD: removed an invalid `founder` property from the Person (schema.org has no such property on Person; the Organization's `founder` already makes the link). The foundation is now its own node with its CIN, linked by `memberOf`. Added the Surya Electronics YouTube channel to the company `sameAs`. LinkedIn URL normalised to `www.linkedin.com`.
+
+**Verified against sources:** MyNation (13 Nov 2024, Ishwi Singh, not labelled sponsored) supports childhood, Pawan Electronics, ₹1,500, 2001, 200 sq ft, ₹1 Cr, ₹300 Cr (2024), Bajaj Finance, IIM-A EMBA. TradeFlock supports 2 helpers, 1 lakh sq ft, 300+ staff, ₹300 Cr, school in grandfather's name, 15 years. TradeFlock still says 11 stores; the store locator lists 13. The quotations on the site all appear on the earlier profile (ramesh-choudhary.vercel.app, home, /about and /journey).
+
+**Problem found:** the earlier profile at ramesh-choudhary.vercel.app is still live. It says 11 stores and repeats the unsourced "Kenstar" award. Two official-looking sites with different facts confuse Google. Redirect it (301) to the new site, or update it to match.
 
 ## 1. What is verified, and how well
 
