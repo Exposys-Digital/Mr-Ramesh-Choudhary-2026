@@ -251,7 +251,8 @@
           const dz = 0.25, m = Math.abs(x) < dz ? 0 : (Math.abs(x) - dz) / (1 - dz) * Math.sign(x);
           steer = -m * 2.4;
         } else steer = 0;
-        const drift = (!reduce && hoverX === null && now > idleUntil) ? -0.12 : 0;
+        // slow right-to-left auto-rotation whenever nobody is steering (cursor in the calm middle counts too)
+        const drift = (!reduce && now > idleUntil) ? -0.15 : 0;
         const target = steer || drift;
         if (Math.abs(vel) > Math.abs(target) + 0.05) vel *= 0.95; // momentum from a swipe fades out
         else vel += (target - vel) * 0.06;
