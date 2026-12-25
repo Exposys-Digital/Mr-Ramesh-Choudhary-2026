@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=gal1225">
+<link rel="stylesheet" href="/styles.css?v=ring1225">
 
 <!-- Structured data: one consistent entity graph for search engines / Knowledge Graph -->
 <script type="application/ld+json">
@@ -792,25 +792,35 @@
   <!-- GALLERY -->
   <section id="gallery" class="gallery" aria-labelledby="gallery-title">
     <header class="section-head">
-      <p class="kicker reveal">On stage</p>
-      <h2 id="gallery-title" class="reveal words" data-words>Leading from the front</h2>
-      <p class="sub reveal">Addressing the team and partners at the Surya Electronics Customer Loyalty Awards.</p>
+      <p class="kicker reveal">Gallery</p>
+      <h2 id="gallery-title" class="reveal words" data-words>Moments that matter</h2>
+      <p class="sub reveal">Events, social work and awards. Swipe, drag or move your cursor to turn the ring. Tap a photo to open it.</p>
     </header>
-    <div class="galaxy" id="galaxy">
-      <div class="stars" aria-hidden="true"></div>
-      <div class="orbit-ring r1" aria-hidden="true"></div>
-      <div class="orbit-ring r2" aria-hidden="true"></div>
-      <div class="core" aria-hidden="true"><img src="/img/surya-logo.png" width="600" height="295" alt="" loading="lazy"></div>
-      <div class="planets">
-        <figure class="planet"><img src="/img/gallery-1.jpg" width="1200" height="800" loading="lazy" alt="Ramesh Choudhary speaking at a podium at the Surya Electronics Customer Loyalty Awards"></figure>
-        <figure class="planet"><img src="/img/gallery-2.jpg" width="800" height="1200" loading="lazy" alt="Ramesh Choudhary addressing the audience with a microphone"></figure>
-        <figure class="planet"><img src="/img/gallery-3.jpg" width="1200" height="800" loading="lazy" alt="Ramesh Choudhary smiling while speaking on stage"></figure>
-        <figure class="planet"><img src="/img/gallery-4.jpg" width="800" height="1200" loading="lazy" alt="Ramesh Choudhary raising his hand while speaking to the audience"></figure>
-        <figure class="planet"><img src="/img/gallery-5.jpg" width="1200" height="800" loading="lazy" alt="Ramesh Choudhary pointing to the audience during his address"></figure>
-        <figure class="planet"><img src="/img/gallery-6.jpg" width="1200" height="800" loading="lazy" alt="Ramesh Choudhary laughing on stage at the Customer Loyalty Awards"></figure>
+    <!--
+      TO ADD A PHOTO: copy one <figure> line below, change src, alt and caption,
+      and set data-cat to "events", "social" or "awards". Put the image in /img/.
+      Filters only appear for categories that have at least one photo.
+    -->
+    <div class="gal-tabs" role="toolbar" aria-label="Filter photos"></div>
+    <div class="ring-stage" id="ring" tabindex="0" aria-roledescription="carousel" aria-label="Photo gallery. Use the left and right arrow keys to turn.">
+      <div class="ring-floor" aria-hidden="true"></div>
+      <div class="ring">
+        <figure class="shot" data-cat="events"><img src="/img/gallery-1.jpg" alt="Ramesh Choudhary speaking at a podium at the Surya Electronics Customer Loyalty Awards" loading="lazy" decoding="async" draggable="false"><figcaption>Customer Loyalty Awards</figcaption></figure>
+        <figure class="shot" data-cat="events"><img src="/img/gallery-2.jpg" alt="Ramesh Choudhary addressing the audience with a microphone" loading="lazy" decoding="async" draggable="false"><figcaption>Addressing partners</figcaption></figure>
+        <figure class="shot" data-cat="events"><img src="/img/gallery-3.jpg" alt="Ramesh Choudhary smiling while speaking on stage" loading="lazy" decoding="async" draggable="false"><figcaption>On stage</figcaption></figure>
+        <figure class="shot" data-cat="events"><img src="/img/gallery-4.jpg" alt="Ramesh Choudhary raising his hand while speaking to the audience" loading="lazy" decoding="async" draggable="false"><figcaption>Inspiring the team</figcaption></figure>
+        <figure class="shot" data-cat="events"><img src="/img/gallery-5.jpg" alt="Ramesh Choudhary pointing to the audience during his address" loading="lazy" decoding="async" draggable="false"><figcaption>Customer Loyalty Awards</figcaption></figure>
+        <figure class="shot" data-cat="events"><img src="/img/gallery-6.jpg" alt="Ramesh Choudhary laughing on stage at the Customer Loyalty Awards" loading="lazy" decoding="async" draggable="false"><figcaption>A lighter moment</figcaption></figure>
       </div>
+      <button class="ring-btn prev" type="button" aria-label="Previous photo">‹</button>
+      <button class="ring-btn next" type="button" aria-label="Next photo">›</button>
     </div>
-    <p class="galaxy-hint" aria-hidden="true">Hover or tap a photo to pause</p>
+    <dialog class="lightbox" aria-label="Photo viewer">
+      <button class="lb-close" type="button" aria-label="Close">×</button>
+      <button class="lb-nav lb-prev" type="button" aria-label="Previous photo">‹</button>
+      <figure><img alt=""><figcaption></figcaption></figure>
+      <button class="lb-nav lb-next" type="button" aria-label="Next photo">›</button>
+    </dialog>
   </section>
 
   <!-- PRESS -->
@@ -906,6 +916,6 @@
   <p class="small copy">© <span id="yr">2026</span> Ramesh Choudhary. Facts on this page are cited to the sources listed under References.</p>
 </footer>
 
-<script src="/script.js?v=gal1225" defer></script>
+<script src="/script.js?v=ring1225" defer></script>
 </body>
 </html>
