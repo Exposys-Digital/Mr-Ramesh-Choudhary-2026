@@ -40,7 +40,7 @@ Still needed: exact date of birth, if he wants it public.
 
 ## 0b. Client edits, 25 Dec 2026
 
-- Wife details removed from the page (IIM-A EMBA line; first wife's death). Quick facts now show "Marital status: Married" (client-supplied, no published source).
+- All marriage and wife details removed from the page at the client's request (childhood marriage, first wife, IIM-A EMBA line, father-in-law loan, now "borrowed capital" per Forbes). Chapter 2 rewritten as "Finding discipline". Quick facts now show "Marital status: Married" (client-supplied, no published source).
 - Tax quote removed at the client's request. The quote band now uses a line from the TradeFlock interview: "I embarked on this journey with a singular goal: to empower as many people as possible."
 - **Hadapsar showroom added on the client's instruction (14 showrooms).** It is not on suryaelectronics.in/ourstores yet, and no street address has been supplied. Add the address and update the store locator so the two sources agree.
 - "Thermax Chowk" is the existing Chinchwad flagship (Kasturi Plaza, GP 56, Thermax Chowk). It is now labelled "Chinchwad (Thermax Chowk)". If the client meant a *second* store at Thermax Chowk, add it once the address is known.
