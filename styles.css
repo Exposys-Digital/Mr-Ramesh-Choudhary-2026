@@ -213,10 +213,54 @@ h3{font:600 clamp(24px,3vw,32px)/1.2 var(--serif)}
 /* gallery */
 .gallery{padding:120px clamp(16px,4vw,48px)}
 .sub{color:var(--muted);margin-top:14px}
-.masonry{max-width:1200px;margin:0 auto;columns:3 300px;column-gap:18px}
-.ph{break-inside:avoid;margin:0 0 18px;border-radius:16px;overflow:hidden;background:var(--ink-2);border:1px solid var(--line)}
-.ph img{display:block;width:100%;height:auto;transition:transform 1.2s var(--ease),filter .6s}
-.ph:hover img{transform:scale(1.05)}
+/* gallery: 3D ring, steered by swipe, drag or cursor */
+.gal-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:28px auto 0}
+.gal-tabs button{font:500 14px/1 var(--sans);color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer;transition:color .3s,background .3s,border-color .3s}
+.gal-tabs button:hover{color:var(--paper)}
+.gal-tabs button[aria-pressed="true"]{color:var(--ink);background:linear-gradient(90deg,var(--sun-3),var(--sun));border-color:transparent}
+.gal-tabs b{font-weight:600;opacity:.6;margin-left:6px}
+.ring-stage{position:relative;max-width:1300px;margin:18px auto 0;height:var(--rh,560px);perspective:1300px;perspective-origin:50% 40%;
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.ring-stage.dragging{cursor:grabbing}
+.ring-stage:focus-visible{box-shadow:inset 0 0 0 2px var(--sun)}
+.ring{position:absolute;left:50%;top:44%;width:0;height:0;transform-style:preserve-3d}
+.shot{position:absolute;left:0;top:0;margin:0;width:var(--cw,260px);height:var(--ch,340px);margin-left:calc(var(--cw,260px)/-2);margin-top:calc(var(--ch,340px)/-2);
+  border-radius:18px;overflow:hidden;background:var(--ink-2);border:1px solid rgba(255,210,122,.35);
+  box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.3);will-change:transform;cursor:pointer;backface-visibility:hidden;transition:border-color .3s}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,8,20,.85));pointer-events:none}
+.shot figcaption{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;font:500 15px/1.3 var(--serif);color:var(--paper);pointer-events:none}
+.shot figcaption::before{content:attr(data-cat);display:block;font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sun-3);margin-bottom:6px}
+.shot.front{border-color:var(--sun-3)}
+.shot[hidden]{display:none}
+.ring-floor{position:absolute;left:50%;bottom:4%;width:min(90%,980px);height:120px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(245,165,36,.28),rgba(245,165,36,.06) 60%,transparent);filter:blur(6px);pointer-events:none}
+.ring-btn{position:absolute;top:44%;transform:translateY(-50%);z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(11,16,32,.7);color:var(--paper);font-size:26px;line-height:1;cursor:pointer;backdrop-filter:blur(6px)}
+.ring-btn:hover{border-color:var(--sun)}
+.ring-btn.prev{left:max(12px,4%)}.ring-btn.next{right:max(12px,4%)}
+.lightbox{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:var(--paper)}
+.lightbox[open]{display:grid;place-items:center}
+.lightbox::backdrop{background:rgba(5,8,20,.92);backdrop-filter:blur(4px)}
+.lightbox figure{margin:0;max-width:min(92vw,1100px);text-align:center}
+.lightbox img{max-width:100%;max-height:80vh;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:lbIn .35s var(--ease)}
+.lightbox figcaption{margin-top:14px;font:500 18px/1.4 var(--serif)}
+.lb-close,.lb-nav{position:fixed;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--paper);border-radius:50%;width:48px;height:48px;font-size:28px;line-height:1;cursor:pointer}
+.lb-close{top:18px;right:18px}.lb-prev{left:18px;top:50%}.lb-next{right:18px;top:50%}
+@keyframes lbIn{from{opacity:0;transform:scale(.94)}}
+@media (max-width:640px){.ring-btn{width:40px;height:40px;font-size:22px}.lb-prev,.lb-next{top:auto;bottom:22px}}
+@media (prefers-reduced-motion:reduce){.lightbox img{animation:none}}
+
+/* companies table */
+.companies{max-width:1150px;margin:56px auto 0}
+.companies h3{font:500 clamp(22px,2.6vw,30px)/1.2 var(--serif);color:var(--paper)}
+.co-table{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:16px}
+.co-table table{width:100%;border-collapse:collapse;min-width:620px;font-size:15px}
+.co-table th,.co-table td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
+.co-table th{font-weight:600;color:var(--sun-3);font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.03)}
+.co-table tr:last-child td{border-bottom:0}
+.co-table td:nth-child(2){font-variant-numeric:tabular-nums;color:var(--muted)}
 .press-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 
 @media (max-width:900px){
@@ -285,3 +329,13 @@ h3{font:600 clamp(24px,3vw,32px)/1.2 var(--serif)}
 .road.vert .road-end b{font-size:46px}
 .store.flash{border-color:var(--sun);box-shadow:0 0 0 3px rgba(245,165,36,.35),0 0 40px rgba(245,165,36,.3)}
 @media (prefers-reduced-motion:reduce){.road{height:auto}.road-stage{position:relative;height:100svh}}
+@media (max-width:640px){
+  .co-table table{min-width:0}
+  .co-table thead{display:none}
+  .co-table tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .co-table tr:last-child{border-bottom:0}
+  .co-table td{padding:0;border:0}
+  .co-table td:first-child{grid-column:1/-1;font-weight:600;color:var(--paper)}
+  .co-table td:nth-child(2){grid-column:1/-1;font-size:13px}
+  .co-table td:nth-child(3),.co-table td:nth-child(4){font-size:13px;color:var(--muted)}
+}
