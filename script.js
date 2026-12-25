@@ -177,6 +177,59 @@
     build();
   }
 
+  // Gallery galaxy: photos orbit the Surya sun on two tilted rings
+  const galaxy = document.getElementById('galaxy');
+  if (galaxy) {
+    const planets = [...galaxy.querySelectorAll('.planet')];
+    const rings = [...galaxy.querySelectorAll('.orbit-ring')];
+    const core = galaxy.querySelector('.core');
+    const SPEED = [0.00016, -0.00011]; // radians per ms: inner clockwise, outer counter-clockwise
+    let W, H, R, ps, t = 0, last = 0, paused = false, visible = false, hover = false, raf = 0;
+    const layout = () => {
+      W = galaxy.clientWidth;
+      const narrow = W < 640;
+      ps = Math.round(Math.max(72, Math.min(170, W * (narrow ? 0.22 : 0.13))));
+      const tilt = narrow ? 0.78 : 0.4;
+      const outer = W / 2 - ps / 2 - 4;
+      R = [{ x: outer * 0.58, y: outer * 0.58 * tilt }, { x: outer, y: outer * tilt }];
+      H = Math.round(R[1].y * 2 + ps * 1.35 + 40);
+      galaxy.style.setProperty('--gh', H + 'px');
+      galaxy.style.setProperty('--ps', ps + 'px');
+      galaxy.style.setProperty('--core', Math.round(ps * (narrow ? 0.95 : 1.1)) + 'px');
+      rings.forEach((r, i) => { r.style.width = R[i].x * 2 + 'px'; r.style.height = R[i].y * 2 + 'px'; });
+      draw();
+    };
+    const draw = () => {
+      const cx = W / 2, cy = H / 2;
+      planets.forEach((p, i) => {
+        const ring = i % 2, k = Math.floor(i / 2);
+        const a = k * (Math.PI * 2 / 3) + ring * (Math.PI / 3) + SPEED[ring] * t;
+        const sin = Math.sin(a), depth = (sin + 1) / 2; // 0 = back, 1 = front
+        const s = 0.55 + depth * 0.5 - (ring ? 0 : 0.08);
+        const x = cx + Math.cos(a) * R[ring].x - ps / 2, y = cy + sin * R[ring].y - ps / 2;
+        p.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${s.toFixed(3)})`;
+        p.style.zIndex = sin > 0 ? 60 + Math.round(depth * 40) : 10 + Math.round(depth * 30); // front half passes over the sun
+        p.style.filter = `brightness(${(0.55 + depth * 0.5).toFixed(2)})`;
+      });
+    };
+    const loop = now => {
+      raf = 0;
+      if (!last) last = now;
+      if (!paused && !hover) t += Math.min(64, now - last);
+      last = now;
+      draw();
+      if (visible && !reduce) raf = requestAnimationFrame(loop);
+    };
+    const start = () => { if (!raf && visible && !reduce) { last = 0; raf = requestAnimationFrame(loop); } };
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; start(); }).observe(galaxy);
+    galaxy.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; galaxy.classList.add('paused'); } });
+    galaxy.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hover = false; galaxy.classList.toggle('paused', paused); } });
+    planets.forEach(p => p.addEventListener('click', () => { paused = !paused; galaxy.classList.toggle('paused', paused || hover); }));
+    if (core) core.addEventListener('click', () => { paused = false; galaxy.classList.toggle('paused', hover); });
+    let gt; addEventListener('resize', () => { clearTimeout(gt); gt = setTimeout(layout, 120); });
+    layout();
+  }
+
   const yr = document.getElementById('yr');
   if (yr) yr.textContent = new Date().getFullYear();
 })();
